@@ -1,0 +1,273 @@
+diff --git a/app/build.gradle b/app/build.gradle
+index 49012d0..fa8b2be 100644
+--- a/app/build.gradle
++++ b/app/build.gradle
+@@ -248,7 +248,7 @@ dependencies {
+     // https://developer.android.com/jetpack/androidx/releases/viewpager2#1.1.0-alpha01
+     implementation 'androidx.viewpager2:viewpager2:1.1.0-beta01'
+     implementation 'androidx.webkit:webkit:1.4.0'
+-    implementation 'com.google.android.material:material:1.5.0'
++    implementation 'com.google.android.material:material:1.11.0'
+     implementation "androidx.work:work-runtime:${androidxWorkVersion}"
+     implementation "androidx.work:work-runtime-ktx:${androidxWorkVersion}"
+     implementation "androidx.work:work-rxjava3:${androidxWorkVersion}"
+diff --git a/app/src/main/java/org/schabi/newpipe/App.java b/app/src/main/java/org/schabi/newpipe/App.java
+index 3ff22db..e33e0a7 100644
+--- a/app/src/main/java/org/schabi/newpipe/App.java
++++ b/app/src/main/java/org/schabi/newpipe/App.java
+@@ -82,6 +82,7 @@ public class App extends MultiDexApplication {
+         EdgeToEdgeWorkaround.apply();
+ 
+         app = this;
++        com.google.android.material.color.DynamicColors.applyToActivitiesIfAvailable(this);
+ 
+         if (ProcessPhoenix.isPhoenixProcess(this)) {
+             Log.i(TAG, "This is a phoenix process! "
+diff --git a/app/src/main/res/layout/activity_about.xml b/app/src/main/res/layout/activity_about.xml
+index 661c4af..f2c2632 100644
+--- a/app/src/main/res/layout/activity_about.xml
++++ b/app/src/main/res/layout/activity_about.xml
+@@ -14,7 +14,7 @@
+         android:theme="@style/ThemeOverlay.AppCompat.DayNight.ActionBar"
+         app:popupTheme="@style/ThemeOverlay.AppCompat.DayNight.ActionBar">
+ 
+-        <androidx.appcompat.widget.Toolbar
++        <com.google.android.material.appbar.MaterialToolbar
+             android:id="@+id/about_toolbar"
+             android:layout_width="match_parent"
+             android:layout_height="?attr/actionBarSize"
+diff --git a/app/src/main/res/layout/activity_filter_list.xml b/app/src/main/res/layout/activity_filter_list.xml
+index ef9c77e..e7d9892 100644
+--- a/app/src/main/res/layout/activity_filter_list.xml
++++ b/app/src/main/res/layout/activity_filter_list.xml
+@@ -10,7 +10,7 @@
+             android:layout_height="wrap_content"
+             android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+ 
+-        <androidx.appcompat.widget.Toolbar
++        <com.google.android.material.appbar.MaterialToolbar
+                 android:id="@+id/toolbar"
+                 android:layout_width="match_parent"
+                 android:layout_height="?attr/actionBarSize"
+diff --git a/app/src/main/res/layout/activity_player_queue_control.xml b/app/src/main/res/layout/activity_player_queue_control.xml
+index 48c7787..cfcea0d 100644
+--- a/app/src/main/res/layout/activity_player_queue_control.xml
++++ b/app/src/main/res/layout/activity_player_queue_control.xml
+@@ -15,7 +15,7 @@
+         android:theme="@style/ThemeOverlay.AppCompat.DayNight.ActionBar"
+         app:popupTheme="@style/ThemeOverlay.AppCompat.DayNight.ActionBar">
+ 
+-        <androidx.appcompat.widget.Toolbar
++        <com.google.android.material.appbar.MaterialToolbar
+             android:id="@+id/toolbar"
+             android:layout_width="match_parent"
+             android:layout_height="?attr/actionBarSize"
+diff --git a/app/src/main/res/layout/activity_recaptcha.xml b/app/src/main/res/layout/activity_recaptcha.xml
+index 12339d1..b7d9250 100644
+--- a/app/src/main/res/layout/activity_recaptcha.xml
++++ b/app/src/main/res/layout/activity_recaptcha.xml
+@@ -5,7 +5,7 @@
+     android:layout_height="match_parent"
+     android:orientation="vertical">
+ 
+-    <androidx.appcompat.widget.Toolbar
++    <com.google.android.material.appbar.MaterialToolbar
+         android:id="@+id/toolbar"
+         android:layout_width="match_parent"
+         android:layout_height="?attr/actionBarSize"
+diff --git a/app/src/main/res/layout/chip.xml b/app/src/main/res/layout/chip.xml
+index 41e5223..faaf7ba 100644
+--- a/app/src/main/res/layout/chip.xml
++++ b/app/src/main/res/layout/chip.xml
+@@ -6,6 +6,6 @@
+     xmlns:tools="http://schemas.android.com/tools"
+     android:layout_width="wrap_content"
+     android:layout_height="wrap_content"
+-    android:theme="@style/Theme.MaterialComponents.DayNight.Bridge"
++    android:theme="@style/Theme.Material3.DayNight"
+     app:chipMinTouchTargetSize="40dp"
+     tools:text="I'm a correctly themed chip!" />
+\ No newline at end of file
+diff --git a/app/src/main/res/layout/dialog_feed_group_create.xml b/app/src/main/res/layout/dialog_feed_group_create.xml
+index a08041e..dbf7acf 100644
+--- a/app/src/main/res/layout/dialog_feed_group_create.xml
++++ b/app/src/main/res/layout/dialog_feed_group_create.xml
+@@ -103,7 +103,7 @@
+             android:layout_height="wrap_content"
+             android:orientation="vertical">
+ 
+-            <androidx.appcompat.widget.Toolbar
++            <com.google.android.material.appbar.MaterialToolbar
+                 android:id="@+id/subscriptions_header_toolbar"
+                 android:layout_width="match_parent"
+                 android:layout_height="?attr/actionBarSize"
+@@ -141,7 +141,7 @@
+                     layout="@layout/toolbar_search_layout"
+                     android:visibility="gone" />
+ 
+-            </androidx.appcompat.widget.Toolbar>
++            </com.google.android.material.appbar.MaterialToolbar>
+ 
+             <androidx.recyclerview.widget.RecyclerView
+                 android:id="@+id/subscriptions_selector_list"
+diff --git a/app/src/main/res/layout/fragment_comments_reply.xml b/app/src/main/res/layout/fragment_comments_reply.xml
+index 37a0d29..924c5e2 100644
+--- a/app/src/main/res/layout/fragment_comments_reply.xml
++++ b/app/src/main/res/layout/fragment_comments_reply.xml
+@@ -4,7 +4,7 @@
+     android:layout_height="match_parent"
+     android:background="?attr/windowBackground">
+ 
+-    <androidx.appcompat.widget.Toolbar
++    <com.google.android.material.appbar.MaterialToolbar
+         android:id="@+id/toolbar"
+         android:layout_width="match_parent"
+         android:layout_height="?attr/actionBarSize"
+@@ -37,7 +37,7 @@
+             android:textAppearance="?android:attr/textAppearanceLarge"
+             android:textSize="@dimen/channel_item_detail_title_text_size" />
+ 
+-    </androidx.appcompat.widget.Toolbar>
++    </com.google.android.material.appbar.MaterialToolbar>
+ 
+     <LinearLayout
+         android:layout_width="match_parent"
+diff --git a/app/src/main/res/layout/toolbar_layout.xml b/app/src/main/res/layout/toolbar_layout.xml
+index d4e1729..f1fe443 100644
+--- a/app/src/main/res/layout/toolbar_layout.xml
++++ b/app/src/main/res/layout/toolbar_layout.xml
+@@ -6,7 +6,7 @@
+     android:layout_height="wrap_content"
+     android:orientation="vertical">
+ 
+-    <androidx.appcompat.widget.Toolbar
++    <com.google.android.material.appbar.MaterialToolbar
+         android:id="@+id/toolbar"
+         android:layout_width="match_parent"
+         android:layout_height="?attr/actionBarSize"
+@@ -21,6 +21,6 @@
+             android:visibility="gone"
+             tools:visibility="visible" />
+ 
+-    </androidx.appcompat.widget.Toolbar>
++    </com.google.android.material.appbar.MaterialToolbar>
+ 
+ </LinearLayout>
+diff --git a/app/src/main/res/values/styles.xml b/app/src/main/res/values/styles.xml
+index 2ee4302..8ad137b 100644
+--- a/app/src/main/res/values/styles.xml
++++ b/app/src/main/res/values/styles.xml
+@@ -1,7 +1,7 @@
+ <resources>
+ 
+     <!-- Opening Theme -->
+-    <style name="Base.V19.OpeningTheme" parent="Theme.AppCompat.DayNight.NoActionBar"/>
++    <style name="Base.V19.OpeningTheme" parent="Theme.Material3.DayNight.NoActionBar"/>
+     <style name="Base.OpeningTheme" parent="Base.V19.OpeningTheme"/>
+     <style name="OpeningTheme" parent="Base.OpeningTheme">
+         <item name="colorPrimary">@android:color/transparent</item>
+@@ -12,7 +12,7 @@
+     </style>
+ 
+     <!-- Base Theme -->
+-    <style name="Base.V19" parent="Theme.AppCompat.DayNight.NoActionBar">
++    <style name="Base.V19" parent="Theme.Material3.DayNight.NoActionBar">
+         <item name="actionColor">@color/white</item>
+         <item name="floatingActionButtonStyle">@style/FloatingActionButtonTheme</item>
+         <item name="toolbarSearchColor">@color/white</item>
+@@ -88,7 +88,7 @@
+     <style name="BlackTheme" parent="Base.BlackTheme"/>
+ 
+     <!-- Dialogs -->
+-    <style name="LightDialogTheme" parent="Theme.AppCompat.DayNight.Dialog">
++    <style name="LightDialogTheme" parent="Theme.Material3.DayNight.Dialog">
+         <item name="colorPrimary">@color/light_youtube_primary_color</item>
+         <item name="colorPrimaryDark">@color/light_youtube_primary_color</item>
+         <item name="colorAccent">@color/light_youtube_accent_color</item>
+@@ -96,7 +96,7 @@
+         <item name="windowBackground">@color/light_dialog_background_color</item>
+     </style>
+ 
+-    <style name="DarkDialogTheme" parent="Theme.AppCompat.DayNight.Dialog">
++    <style name="DarkDialogTheme" parent="Theme.Material3.DayNight.Dialog">
+         <item name="colorPrimary">@color/dark_youtube_primary_color</item>
+         <item name="colorPrimaryDark">@color/dark_youtube_primary_color</item>
+         <item name="colorAccent">@color/dark_youtube_accent_color</item>
+@@ -104,7 +104,7 @@
+         <item name="windowBackground">@color/dark_dialog_background_color</item>
+     </style>
+ 
+-    <style name="LightDialogMinWidthTheme" parent="Theme.AppCompat.DayNight.Dialog.MinWidth">
++    <style name="LightDialogMinWidthTheme" parent="Theme.Material3.DayNight.Dialog.MinWidth">
+         <item name="colorPrimary">@color/light_youtube_primary_color</item>
+         <item name="colorPrimaryDark">@color/light_youtube_primary_color</item>
+         <item name="colorAccent">@color/light_youtube_accent_color</item>
+@@ -112,7 +112,7 @@
+         <item name="windowBackground">@color/light_dialog_background_color</item>
+     </style>
+ 
+-    <style name="DarkDialogMinWidthTheme" parent="Theme.AppCompat.DayNight.Dialog.MinWidth">
++    <style name="DarkDialogMinWidthTheme" parent="Theme.Material3.DayNight.Dialog.MinWidth">
+         <item name="colorPrimary">@color/dark_youtube_primary_color</item>
+         <item name="colorPrimaryDark">@color/dark_youtube_primary_color</item>
+         <item name="colorAccent">@color/dark_youtube_accent_color</item>
+@@ -150,14 +150,14 @@
+     </style>
+ 
+ 
+-    <style name="BottomSheetDialogTheme.Light.V19" parent="Theme.Design.Light.BottomSheetDialog">
++    <style name="BottomSheetDialogTheme.Light.V19" parent="Theme.Material3.Light.BottomSheetDialog">
+         <item name="android:windowIsFloating">false</item>
+         <item name="android:statusBarColor">@android:color/transparent</item>
+         <item name="android:navigationBarColor">@android:color/white</item>
+     </style>
+     <style name="BottomSheetDialogTheme.Light.Base" parent="BottomSheetDialogTheme.Light.V19"/>
+ 
+-    <style name="BottomSheetDialogTheme.Dark.V19" parent="Theme.Design.BottomSheetDialog">
++    <style name="BottomSheetDialogTheme.Dark.V19" parent="Theme.Material3.DayNight.BottomSheetDialog">
+         <item name="android:windowIsFloating">false</item>
+         <item name="android:statusBarColor">@android:color/transparent</item>
+         <item name="android:navigationBarColor">@color/dark_bottom_sheet_color</item>
+diff --git a/app/src/main/res/values/styles_misc.xml b/app/src/main/res/values/styles_misc.xml
+index 726bb84..8246447 100644
+--- a/app/src/main/res/values/styles_misc.xml
++++ b/app/src/main/res/values/styles_misc.xml
+@@ -38,13 +38,13 @@
+         <item name="alertDialogTheme">@style/FilePickerAlertDialogThemeDark</item>
+     </style>
+ 
+-    <style name="FilePickerAlertDialogThemeLight" parent="Theme.AppCompat.DayNight.Dialog.Alert">
++    <style name="FilePickerAlertDialogThemeLight" parent="Theme.Material3.DayNight.Dialog.Alert">
+         <item name="colorPrimary">@color/light_youtube_primary_color</item>
+         <item name="colorPrimaryDark">@color/light_youtube_dark_color</item>
+         <item name="colorAccent">@color/light_settings_accent_color</item>
+     </style>
+ 
+-    <style name="FilePickerAlertDialogThemeDark" parent="Theme.AppCompat.DayNight.Dialog.Alert">
++    <style name="FilePickerAlertDialogThemeDark" parent="Theme.Material3.DayNight.Dialog.Alert">
+         <item name="colorPrimary">@color/dark_youtube_primary_color</item>
+         <item name="colorPrimaryDark">@color/dark_youtube_dark_color</item>
+         <item name="colorAccent">@color/dark_settings_accent_color</item>
+@@ -66,17 +66,17 @@
+         <item name="tint">?attr/actionColor</item>
+     </style>
+ 
+-    <style name="DarkPopupMenu" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
++    <style name="DarkPopupMenu" parent="ThemeOverlay.Material3.Dark.ActionBar" />
+ 
+-    <style name="ToolbarTheme" parent="ThemeOverlay.AppCompat.Dark.ActionBar">
+-        <item name="popupTheme">@style/ThemeOverlay.AppCompat.DayNight.ActionBar</item>
++    <style name="ToolbarTheme" parent="ThemeOverlay.Material3.Dark.ActionBar">
++        <item name="popupTheme">@style/ThemeOverlay.Material3.DayNight.ActionBar</item>
+         <item name="android:textColorPrimary">?attr/actionColor</item>
+         <item name="android:textColorSecondary">?attr/actionColor</item>
+         <item name="tint">?attr/actionColor</item>
+         <item name="iconTint">?attr/actionColor</item>
+     </style>
+-    <style name="ContrastToolbarTheme" parent="ThemeOverlay.AppCompat.DayNight.ActionBar">
+-        <item name="popupTheme">@style/ThemeOverlay.AppCompat.DayNight.ActionBar</item>
++    <style name="ContrastToolbarTheme" parent="ThemeOverlay.Material3.DayNight.ActionBar">
++        <item name="popupTheme">@style/ThemeOverlay.Material3.DayNight.ActionBar</item>
+         <item name="android:textColorPrimary">@color/contrastColor</item>
+         <item name="android:textColorSecondary">@color/contrastColor</item>
+         <item name="tint">@color/contrastColor</item>
